@@ -5,11 +5,13 @@ import java.util.List;
 
 public class SearchDto {
 
+    private SearchDto() {}
+
     @Data
     public static class Response {
         private Long documentId;
         private String documentName;
-        private Long projectId;
+        private String fileType;
         private String highlight;
     }
 

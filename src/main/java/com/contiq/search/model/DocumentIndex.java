@@ -7,10 +7,6 @@ import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 
-/**
- * Elasticsearch document index.
- * Stores extracted text content from uploaded files for full-text search.
- */
 @Data
 @NoArgsConstructor
 @Document(indexName = "documents")
@@ -23,10 +19,7 @@ public class DocumentIndex {
     private Long documentId;
 
     @Field(type = FieldType.Long)
-    private Long projectId;
-
-    @Field(type = FieldType.Long)
-    private Long organisationId;
+    private Long uploadedBy;
 
     @Field(type = FieldType.Keyword)
     private String documentName;
