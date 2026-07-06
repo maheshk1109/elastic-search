@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 
 public class UserDto {
 
+    private UserDto() {}
+
     @Data
     public static class RegisterRequest {
         @NotBlank(message = "First name is required")
@@ -21,8 +23,6 @@ public class UserDto {
 
         @NotBlank(message = "Password is required")
         private String password;
-
-        private Long organisationId;
     }
 
     @Data
@@ -52,7 +52,6 @@ public class UserDto {
         private String email;
         private String authProvider;
         private String profilePicture;
-        private Long organisationId;
         private LocalDateTime createdAt;
     }
 }
