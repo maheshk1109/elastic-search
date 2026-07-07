@@ -2,6 +2,7 @@ package com.contiq.search.service;
 
 import com.contiq.document.model.Document;
 import com.contiq.search.dto.SearchDto;
+import com.contiq.search.mapper.DocumentIndexMapper;
 import com.contiq.search.model.DocumentIndex;
 import com.contiq.search.repository.DocumentSearchRepository;
 import lombok.RequiredArgsConstructor;
@@ -21,16 +22,10 @@ public class SearchService {
 
     private final DocumentSearchRepository documentSearchRepository;
     private final ElasticsearchOperations elasticsearchOperations;
+    private final DocumentIndexMapper documentIndexMapper;
 
     public void indexDocument(Document document, String content) {
-        DocumentIndex index = new DocumentIndex();
-        index.setId(document.getId().toString());
-        index.setDocumentId(document.getId());
-        index.setUploadedBy(document.getUploadedBy() != null ? document.getUploadedBy().getId() : null);
-        index.setDocumentName(document.getName());
-        index.setContent(content);
-        index.setFileType(document.getType());
-        index.setCreatedAt(LocalDateTime.now(ZoneOffset.UTC).toString());
+        DocumentIndex index = documentIndexMapper.toIndex(document, content);
         documentSearchRepository.save(index);
     }
 

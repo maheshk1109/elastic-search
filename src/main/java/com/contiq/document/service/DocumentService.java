@@ -1,6 +1,7 @@
 package com.contiq.document.service;
 
 import com.contiq.document.dto.DocumentDto;
+import com.contiq.document.mapper.DocumentMapper;
 import com.contiq.document.model.Document;
 import com.contiq.document.repository.DocumentRepository;
 import com.contiq.exception.ResourceNotFoundException;
@@ -25,6 +26,7 @@ public class DocumentService {
     private final DocumentRepository documentRepository;
     private final UserRepository userRepository;
     private final SearchService searchService;
+    private final DocumentMapper documentMapper;
 
     @Value("${file.upload.dir}")
     private String uploadDir;
@@ -34,7 +36,7 @@ public class DocumentService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
 
         Path uploadPath = Paths.get(uploadDir);
-        if (!Files.exists(uploadPath)) Files.createDirectories(uploadPath);
+        Files.createDirectories(uploadPath);
 
         String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
         Path filePath = uploadPath.resolve(fileName);
@@ -82,14 +84,6 @@ public class DocumentService {
     }
 
     private DocumentDto.Response toResponse(Document d) {
-        DocumentDto.Response r = new DocumentDto.Response();
-        r.setId(d.getId());
-        r.setName(d.getName());
-        r.setSize(d.getSize());
-        r.setType(d.getType());
-        r.setStatus(d.getStatus());
-        r.setUploadedBy(d.getUploadedBy() != null ? d.getUploadedBy().getId() : null);
-        r.setCreatedAt(d.getCreatedAt());
-        return r;
+        return documentMapper.toResponse(d);
     }
 }
